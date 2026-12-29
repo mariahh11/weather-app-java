@@ -1,4 +1,9 @@
+import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 public class WeatherAppGui extends JFrame {
     public WeatherAppGui(){
@@ -10,5 +15,36 @@ public class WeatherAppGui extends JFrame {
         setLocationRelativeTo(null);
         setLayout(null);
         setResizable(false);
+
+        addGuiComponets();
+    }
+
+    private void addGuiComponets(){
+
+        //Search field
+        JTextField searchTextField = new JTextField();
+        searchTextField.setBounds(15, 15, 351, 45);
+        searchTextField.setFont(new Font("Montserrat", Font.PLAIN, 20));
+        add(searchTextField);
+
+        //Search button
+        JButton searchButton = new JButton(loadImage("src/assets/search.png"));
+        //Change cursor when hovering over searchButton
+        searchButton.setCursor((Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)));
+        searchButton.setBounds(365, 13, 47, 45);
+        add(searchButton);
+    }
+
+    private ImageIcon loadImage(String resourcePath){
+        try{
+            BufferedImage image = ImageIO.read(new File(resourcePath));
+
+            return new ImageIcon(image);
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+
+        System.out.println("Could not find resource");
+        return null;
     }
 }
