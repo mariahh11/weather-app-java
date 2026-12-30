@@ -45,6 +45,13 @@ public class WeatherAppGui extends JFrame {
         temperatureText.setFont(new Font("Montserrat", Font.BOLD, 48));
         temperatureText.setHorizontalAlignment(SwingConstants.CENTER);
         add(temperatureText);
+
+        //Weather condition description
+        JLabel weatherConditionDesc = new JLabel("Cloudy");
+        weatherConditionDesc.setBounds(0, 405, 450, 35);
+        weatherConditionDesc.setFont(new Font("Montserrat", Font.PLAIN, 32));
+        weatherConditionDesc.setHorizontalAlignment(SwingConstants.CENTER);
+        add(weatherConditionDesc);
     }
 
     private ImageIcon loadImage(String resourcePath){
