@@ -52,6 +52,17 @@ public class WeatherAppGui extends JFrame {
         weatherConditionDesc.setFont(new Font("Montserrat", Font.PLAIN, 32));
         weatherConditionDesc.setHorizontalAlignment(SwingConstants.CENTER);
         add(weatherConditionDesc);
+
+        //Humidity image
+        JLabel humidityImage = new JLabel(loadImage("src/assets/humidity.png"));
+        humidityImage.setBounds(15, 500, 74, 66);
+        add(humidityImage);
+
+        //Humidity text
+        JLabel humidityText = new JLabel("<html><b>Humidity</b> 100%</html>");
+        humidityText.setBounds(90, 500, 85, 55);
+        humidityText.setFont(new Font("Montserrat", Font.PLAIN, 16));
+        add(humidityText);
     }
 
     private ImageIcon loadImage(String resourcePath){
