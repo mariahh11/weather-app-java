@@ -23,7 +23,7 @@ public class WeatherAppGui extends JFrame {
 
         //Search field
         JTextField searchTextField = new JTextField();
-        searchTextField.setBounds(15, 15, 351, 45);
+        searchTextField.setBounds(15, 15, 351, 46);
         searchTextField.setFont(new Font("Montserrat", Font.PLAIN, 20));
         add(searchTextField);
 
@@ -31,7 +31,7 @@ public class WeatherAppGui extends JFrame {
         JButton searchButton = new JButton(loadImage("src/assets/search.png"));
         //Change cursor when hovering over searchButton
         searchButton.setCursor((Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)));
-        searchButton.setBounds(365, 13, 47, 45);
+        searchButton.setBounds(370, 15, 47, 45);
         add(searchButton);
 
         //Weather image
