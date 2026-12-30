@@ -63,6 +63,17 @@ public class WeatherAppGui extends JFrame {
         humidityText.setBounds(90, 500, 85, 55);
         humidityText.setFont(new Font("Montserrat", Font.PLAIN, 16));
         add(humidityText);
+
+        //Windspeed image
+        JLabel windspeedImage = new JLabel(loadImage("src/assets/windspeed.png"));
+        windspeedImage.setBounds(220, 500, 74, 66);
+        add(windspeedImage);
+
+        //Windspeed text
+        JLabel windspeedText = new JLabel("<html><b>Windspeed</b> 100%</html>");
+        windspeedText.setBounds(310, 500, 85, 55);
+        windspeedText.setFont(new Font("Montserrat", Font.PLAIN, 16));
+        add(windspeedText);
     }
 
     private ImageIcon loadImage(String resourcePath){
