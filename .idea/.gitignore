@@ -5,3 +5,11 @@
 /markdown.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+# IntelliJ IDEA
+.idea/
+# Compiled files
+out/
+*.class
+# Build directories
+build/
+target/

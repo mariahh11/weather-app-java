@@ -33,12 +33,16 @@ public class WeatherAppGui extends JFrame {
         searchButton.setCursor((Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)));
         searchButton.setBounds(365, 13, 47, 45);
         add(searchButton);
+
+        //Weather image
+        JLabel weatherConditionImage = new JLabel(loadImage("src/assets/cloudy.png"));
+        weatherConditionImage.setBounds(0, 125, 450, 217);
+        add(weatherConditionImage);
     }
 
     private ImageIcon loadImage(String resourcePath){
         try{
             BufferedImage image = ImageIO.read(new File(resourcePath));
-
             return new ImageIcon(image);
         }catch (IOException e){
             e.printStackTrace();
