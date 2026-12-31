@@ -45,8 +45,17 @@ public class WeatherApp {
 
                 JSONObject hourly = (JSONObject) resultJsonObj.get("hourly");
 
+                //Get time
                 JSONArray time = (JSONArray) hourly.get("time");
                 int index = findIndexOfCurrentTime(time);
+
+                //Get temperature
+                JSONArray temperatureData = (JSONArray) hourly.get("temperature_2m");
+                double temperature = (double) temperatureData.get(index);
+
+                //Get weather code
+                JSONArray weathercode = (JSONArray) hourly.get("weather_code");
+                String weatherCondition = convertWeatherCode((long) weathercode.get(index));
             }
 
         }catch (Exception e){
@@ -115,6 +124,14 @@ public class WeatherApp {
     private static int findIndexOfCurrentTime(JSONArray timeList){
         String currentTime = getCurrentTime();
 
+        for (int i = 0; i < timeList.size(); i++){
+            String time = (String) timeList.get(i);
+            if (time.equalsIgnoreCase(currentTime)){
+                return i;
+            }
+        }
+
+
         return 0;
     }
 
@@ -125,5 +142,21 @@ public class WeatherApp {
         String formattedDateTime = currentDateTime.format(formatter);
 
         return formattedDateTime;
+    }
+
+    private static String convertWeatherCode(long weathercode){
+        String weatherCondition = "";
+
+        if (weathercode == 0L){
+            weatherCondition = "Clear";
+        }else if(weathercode <= 3L && weathercode > 0L){
+            weatherCondition = "Cloudy";
+        }else if((weathercode >= 51L && weathercode <= 67L) || (weathercode >= 80L && weathercode <= 99L)){
+            weatherCondition = "Rain";
+        }else if(weathercode >= 71L && weathercode <= 77L){
+            weatherCondition = "Snow";
+        }
+
+        return weatherCondition;
     }
 }
