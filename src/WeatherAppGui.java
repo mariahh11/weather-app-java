@@ -1,11 +1,18 @@
+import org.json.simple.JSONObject;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
 public class WeatherAppGui extends JFrame {
+
+    private JSONObject weatherData;
+
     public WeatherAppGui(){
         super("Weather App");
 
@@ -26,8 +33,6 @@ public class WeatherAppGui extends JFrame {
         searchTextField.setBounds(15, 15, 351, 46);
         searchTextField.setFont(new Font("Montserrat", Font.PLAIN, 20));
         add(searchTextField);
-
-
 
         //Weather image
         JLabel weatherConditionImage = new JLabel(loadImage("src/assets/cloudy.png"));
@@ -69,6 +74,58 @@ public class WeatherAppGui extends JFrame {
         windspeedText.setBounds(310, 500, 85, 55);
         windspeedText.setFont(new Font("Montserrat", Font.PLAIN, 16));
         add(windspeedText);
+
+        //Search button
+        JButton searchButton = new JButton(loadImage("src/assets/search.png"));
+        //Change cursor when hovering over searchButton
+        searchButton.setCursor((Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)));
+        searchButton.setBounds(370, 15, 47, 45);
+        searchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String userInput = searchTextField.getText();
+
+                if (userInput.replaceAll("\\s", "").length() <= 0){
+                    return;
+                }
+
+                weatherData = WeatherApp.getWeatherData(userInput);
+                System.out.println(weatherData);
+
+                String weatherCondition = (String) weatherData.get("weather_condition");
+
+                //Update GUI image
+                switch (weatherCondition){
+                    case "Clear":
+                        weatherConditionImage.setIcon(loadImage("src/assets/clear.png"));
+                        break;
+                    case "Cloudy":
+                        weatherConditionImage.setIcon(loadImage("src/assets/cloudy.png"));
+                        break;
+                    case "Rain":
+                        weatherConditionImage.setIcon(loadImage("src/assets/rain.png"));
+                        break;
+                    case "Snow":
+                        weatherConditionImage.setIcon(loadImage("src/assets/snow.png"));
+                        break;
+
+                }
+
+                //Update GUI text
+                double temperature = (double) weatherData.get("temperature");
+                temperatureText.setText(temperature + " C");
+
+                weatherConditionDesc.setText(weatherCondition);
+
+                long humidity = (long) weatherData.get("humidity");
+                humidityText.setText("<html><b>Humidity</b> " + humidity + "%</html>");
+
+                double windspeed = (double) weatherData.get("windspeed");
+                windspeedText.setText("<html><b>Windspeed</b> " + windspeed + "km/h</html>");
+
+            }
+        });
+        add(searchButton);
     }
 
     private ImageIcon loadImage(String resourcePath){
