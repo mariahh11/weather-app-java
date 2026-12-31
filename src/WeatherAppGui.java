@@ -27,12 +27,7 @@ public class WeatherAppGui extends JFrame {
         searchTextField.setFont(new Font("Montserrat", Font.PLAIN, 20));
         add(searchTextField);
 
-        //Search button
-        JButton searchButton = new JButton(loadImage("src/assets/search.png"));
-        //Change cursor when hovering over searchButton
-        searchButton.setCursor((Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)));
-        searchButton.setBounds(370, 15, 47, 45);
-        add(searchButton);
+
 
         //Weather image
         JLabel weatherConditionImage = new JLabel(loadImage("src/assets/cloudy.png"));

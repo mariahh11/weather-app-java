@@ -56,6 +56,22 @@ public class WeatherApp {
                 //Get weather code
                 JSONArray weathercode = (JSONArray) hourly.get("weather_code");
                 String weatherCondition = convertWeatherCode((long) weathercode.get(index));
+
+                //Get humidity
+                JSONArray relativeHumidity = (JSONArray) hourly.get("relativehumidity_2m");
+                long humidity = (long) relativeHumidity.get(index);
+
+                //Get windspeed
+                JSONArray windspeedData = (JSONArray) hourly.get("windspee_10m");
+                double windspeed = (double) windspeedData.get(index);
+
+                //Build weather json data object
+                JSONObject weatherData = new JSONObject();
+                weatherData.put("temperature", temperature);
+                weatherData.put("weather_condition", weatherCondition);
+                weatherData.put("humidity", humidity);
+                weatherData.put("windspeed", windspeed);
+
             }
 
         }catch (Exception e){
